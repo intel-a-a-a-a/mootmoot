@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMood (무트무트)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-warm': '#FDFCF0',
+                        'bg-dark': '#121212',
+                        'accent-green': '#A7D397',
+                        'accent-dark': '#4ade80',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f0eb;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+        body.dark {
+            background-color: #0a0a0a;
+        }
+        
+        /* 통통하고 귀여운 제목용 폰트 */
+        .font-cute-bold { 
+            font-family: 'Jua', sans-serif; 
+            font-weight: 400; 
+        }
+        /* 또박또박 깔끔한 본문용 폰트 */
+        .font-neat { 
+            font-family: 'Noto Sans KR', sans-serif; 
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .dark .glass {
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .highlighter-green {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .highlighter-green::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: -4px;
+            right: -4px;
+            height: 45%;
+            background: #D1FAE5;
+            z-index: -1;
+            opacity: 0.8;
+            border-radius: 4px;
+        }
+        .dark .highlighter-green::after {
+            background: #064e3b;
+            opacity: 0.5;
+        }
+        
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-subtle {
+            animation: subtle-float 4s ease-in-out infinite;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 0px; }
+        
+        input, textarea, button {
+            font-family: inherit;
+        }
+
+        #root {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-gray-800">
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

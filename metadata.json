@@ -1,0 +1,5 @@
+{
+  "name": "MoodMood (무트무트)",
+  "description": "A high-fidelity mood tracking application with dynamic color interpolation, character expressions, and a private timeline visualization.",
+  "requestFramePermissions": []
+}
